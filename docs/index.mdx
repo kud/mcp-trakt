@@ -31,7 +31,8 @@ checkin, scrobble, recommendations, and user stats.
 
 Go to [trakt.tv/oauth/applications/new](https://trakt.tv/oauth/applications/new)
 and create a new app. You only need to fill in the name — leave the redirect URI
-as `urn:ietf:wg:oauth:2.0:oob`. Copy your **Client ID** and **Client Secret**.
+as `urn:ietf:wg:oauth:2.0:oob`. Copy your **Client ID**, and your **Client
+Secret** if your app has one (newer Trakt apps don't).
 
 ### 2. Run setup
 
@@ -39,9 +40,9 @@ as `urn:ietf:wg:oauth:2.0:oob`. Copy your **Client ID** and **Client Secret**.
 npx @kud/mcp-trakt@latest setup
 ```
 
-This launches the device OAuth flow: paste your Client ID and Secret when
-prompted, visit the URL shown, enter the code, and your credentials are saved
-securely to the macOS Keychain. You never touch them again.
+This launches the device OAuth flow: paste your Client ID (and Secret, if any)
+when prompted, visit the URL shown, enter the code, and your credentials are
+saved securely to the macOS Keychain. You never touch them again.
 
 ### 3. Add to your MCP client
 

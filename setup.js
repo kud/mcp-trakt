@@ -52,7 +52,7 @@ const poll = async (deviceCode, clientId, clientSecret, interval) => {
       body: JSON.stringify({
         code: deviceCode,
         client_id: clientId,
-        client_secret: clientSecret,
+        ...(clientSecret && { client_secret: clientSecret }),
       }),
     })
     if (res.status === 200) {
@@ -83,10 +83,12 @@ const clientId =
       `Client ID${existingClientId ? ` [${existingClientId.slice(0, 8)}…]` : ""}: `,
     )
   ).trim() || existingClientId
-const clientSecret = (await ask("Client Secret: ")).trim()
+const clientSecret = (
+  await ask("Client Secret (leave empty if your app has none): ")
+).trim()
 
-if (!clientId || !clientSecret) {
-  console.error("Both client ID and secret are required.")
+if (!clientId) {
+  console.error("Client ID is required.")
   process.exit(1)
 }
 
@@ -117,7 +119,7 @@ rl.close()
 const token = await poll(device_code, clientId, clientSecret, interval)
 
 keychainWrite("client-id", clientId)
-keychainWrite("client-secret", clientSecret)
+if (clientSecret) keychainWrite("client-secret", clientSecret)
 keychainWrite("access-token", token.access_token)
 keychainWrite("refresh-token", token.refresh_token)
 
