@@ -27,7 +27,7 @@
 Create an app at [trakt.tv/oauth/applications/new](https://trakt.tv/oauth/applications/new) — or manage existing ones at [trakt.tv/oauth/applications](https://trakt.tv/oauth/applications):
 
 - **Redirect URI** — set it to `urn:ietf:wg:oauth:2.0:oob`. This server authenticates with Trakt's device flow, which never redirects, but Trakt requires the field; `oob` is the standard out-of-band placeholder.
-- Copy the **Client ID** and **Client Secret** — you'll paste them in the next step.
+- Copy the **Client ID**, and the **Client Secret** if your app has one (newer Trakt apps don't) — you'll paste them in the next step.
 
 ### 2. Authenticate
 
