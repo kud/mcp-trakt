@@ -1,3 +1,7 @@
+> [!WARNING]
+> **This project is no longer maintained.** Trakt keeps tightening access to its API, so I've stopped using it, and this server with it.
+> Sign-in may stop working from 1 February 2027, when [Trakt moves its login](https://github.com/trakt/trakt-api/discussions/1031). You're welcome to fork it.
+
 <div align="center">
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
